@@ -125,7 +125,7 @@ export function AdminLayout() {
                 }
               >
                 <DepartmentsIcon className="nav-link-icon" />
-                Departments
+                Sections
               </NavLink>
               <NavLink
                 to="/pending-tickets"

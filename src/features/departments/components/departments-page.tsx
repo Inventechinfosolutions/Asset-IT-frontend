@@ -95,19 +95,19 @@ export function DepartmentsPage() {
             Inactive
           </label>
           <button type="button" onClick={openCreateForm}>
-            Create Department
+            Create Section
           </button>
         </div>
       </div>
 
       {isError ? (
         <p className="error">
-          {error instanceof Error ? error.message : 'Failed to load departments'}
+          {error instanceof Error ? error.message : 'Failed to load sections'}
         </p>
       ) : null}
 
       <section className="panel">
-        <h2>Departments</h2>
+        <h2>Sections</h2>
         <div className="table-toolbar">
           <input
             type="search"
@@ -120,7 +120,7 @@ export function DepartmentsPage() {
         {isPending ? (
           <p className="muted">Loading…</p>
         ) : departments.length === 0 ? (
-          <p className="muted">No departments found.</p>
+          <p className="muted">No sections found.</p>
         ) : (
           <>
             <div className="table-wrap">
@@ -128,7 +128,7 @@ export function DepartmentsPage() {
                 <thead>
                   <tr>
                     <th>S.No</th>
-                    <th>Department</th>
+                    <th>Section</th>
                     <th>Status</th>
                     <th>Action</th>
                   </tr>

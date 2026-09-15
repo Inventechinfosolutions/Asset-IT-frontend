@@ -257,7 +257,7 @@ export function AdminRequestsPage() {
                     <th>Request</th>
                     <th>User</th>
                     <th>Emp No</th>
-                    <th>Department</th>
+                    <th>Section</th>
                     <th>Request Type</th>
                     <th>Title</th>
                     <th>Zone</th>

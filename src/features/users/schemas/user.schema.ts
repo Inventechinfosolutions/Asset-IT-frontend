@@ -30,7 +30,7 @@ export const createUserSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(100),
   lastName: z.string().max(100).optional(),
   aliasName: z.string().min(3, 'Alias name must be at least 3 characters'),
-  department: z.string().min(1, 'Department is required').max(100),
+  department: z.string().min(1, 'Section is required').max(100),
   employmentType: employmentTypeSchema,
   empNo: z.string().max(50).optional(),
   mobile: z
@@ -45,7 +45,7 @@ export const updateUserSchema = z.object({
   firstName: z.string().min(1, 'First name is required').max(100),
   lastName: z.string().max(100).optional(),
   aliasName: z.string().min(3, 'Alias name must be at least 3 characters'),
-  department: z.string().min(1, 'Department is required').max(100),
+  department: z.string().min(1, 'Section is required').max(100),
   employmentType: employmentTypeSchema,
   empNo: z.string().max(50).optional(),
   mobile: z

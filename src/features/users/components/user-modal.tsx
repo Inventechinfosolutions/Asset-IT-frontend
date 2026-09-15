@@ -140,7 +140,7 @@ export function UserModal({
   const departmentOptions = [...activeDepartments].sort((a, b) =>
     a.localeCompare(b),
   );
-  const departmentLabel = form.department || 'Select department';
+  const departmentLabel = form.department || 'Select section';
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -164,7 +164,7 @@ export function UserModal({
     }
 
     if (!department) {
-      setFormError('Department is required');
+      setFormError('Section is required');
       return;
     }
 
@@ -315,7 +315,7 @@ export function UserModal({
           </label>
 
           <div className="form-field-group">
-            <span className="form-field-label">Department</span>
+            <span className="form-field-label">Section</span>
             <div
               className="table-filter-dropdown form-department-dropdown"
               ref={departmentRef}
@@ -325,7 +325,7 @@ export function UserModal({
                 className="table-filter-trigger form-department-trigger"
                 aria-haspopup="listbox"
                 aria-expanded={departmentOpen}
-                aria-label="Select department"
+                aria-label="Select section"
                 onClick={() => setDepartmentOpen((open) => !open)}
               >
                 <span
@@ -354,7 +354,7 @@ export function UserModal({
                 >
                   {departmentOptions.length === 0 ? (
                     <div className="form-department-empty">
-                      No active departments
+                      No active sections
                     </div>
                   ) : (
                     departmentOptions.map((department) => (

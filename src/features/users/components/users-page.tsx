@@ -239,7 +239,7 @@ export function UsersPage() {
                     <th>S.No</th>
                     <th>Name</th>
                     <th>Emp No</th>
-                    <th>Department</th>
+                    <th>Section</th>
                     <th>Role</th>
                     <th>Type</th>
                     <th>Mobile</th>

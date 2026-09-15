@@ -65,7 +65,7 @@ export function DepartmentModal({
 
     const name = form.name.trim();
     if (!name) {
-      setFormError('Department name is required');
+      setFormError('Section name is required');
       return;
     }
 
@@ -87,7 +87,7 @@ export function DepartmentModal({
       >
         <div className="modal-header-blue">
           <h2 id="department-form-title">
-            {editingDepartment ? 'Edit Department' : 'Create Department'}
+            {editingDepartment ? 'Edit Section' : 'Create Section'}
           </h2>
           <button
             type="button"
@@ -115,7 +115,7 @@ export function DepartmentModal({
         <form onSubmit={handleSubmit} className="form">
           <div className="form-first-name-group">
             <div className="form-first-name-header">
-              <span className="form-field-label">Department Name</span>
+              <span className="form-field-label">Section Name</span>
               <label className="check form-active-check">
                 <input
                   type="checkbox"
@@ -150,7 +150,7 @@ export function DepartmentModal({
                   : 'Creating…'
                 : editingDepartment
                   ? 'Save changes'
-                  : 'Save department'}
+                  : 'Save section'}
             </button>
           </div>
         </form>

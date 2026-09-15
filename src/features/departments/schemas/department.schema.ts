@@ -16,7 +16,7 @@ export const paginatedDepartmentsSchema = z.object({
 });
 
 export const createDepartmentSchema = z.object({
-  name: z.string().min(1, 'Department name is required').max(100),
+  name: z.string().min(1, 'Section name is required').max(100),
   isActive: z.boolean(),
 });
 

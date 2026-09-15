@@ -264,7 +264,7 @@ export function AssignTicketsPage() {
                     <th>S.No</th>
                     <th>Request</th>
                     <th>User</th>
-                    <th>Department</th>
+                    <th>Section</th>
                     <th>Request Type</th>
                     <th>Title</th>
                     <th>Status</th>

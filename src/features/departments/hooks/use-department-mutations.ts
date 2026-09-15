@@ -19,10 +19,10 @@ export function useCreateDepartment() {
     onSuccess: (department) => {
       queryClient.invalidateQueries({ queryKey: departmentsKeys.lists() });
       queryClient.invalidateQueries({ queryKey: departmentsKeys.active() });
-      toast.success(`Department "${department.name}" created successfully`);
+      toast.success(`Section "${department.name}" created successfully`);
     },
     onError: (err: Error) => {
-      toast.error(err.message || 'Failed to create department');
+      toast.error(err.message || 'Failed to create section');
     },
   });
 }
@@ -41,10 +41,10 @@ export function useUpdateDepartment() {
     onSuccess: (department) => {
       queryClient.invalidateQueries({ queryKey: departmentsKeys.lists() });
       queryClient.invalidateQueries({ queryKey: departmentsKeys.active() });
-      toast.success(`Department "${department.name}" updated successfully`);
+      toast.success(`Section "${department.name}" updated successfully`);
     },
     onError: (err: Error) => {
-      toast.error(err.message || 'Failed to update department');
+      toast.error(err.message || 'Failed to update section');
     },
   });
 }
