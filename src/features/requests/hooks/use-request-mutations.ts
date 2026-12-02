@@ -19,8 +19,13 @@ export function useCreateRequest() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: CreateSupportRequestInput) =>
-      createSupportRequestApi(input),
+    mutationFn: ({
+      input,
+      document,
+    }: {
+      input: CreateSupportRequestInput;
+      document?: File | null;
+    }) => createSupportRequestApi(input, document),
     onSuccess: (request) => {
       queryClient.invalidateQueries({ queryKey: requestsKeys.lists() });
       toast.success(

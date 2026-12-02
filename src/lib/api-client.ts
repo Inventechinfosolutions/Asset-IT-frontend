@@ -12,10 +12,10 @@ export class ApiError extends Error {
   }
 }
 
-function getAuthHeaders(): HeadersInit {
+function getAuthHeaders(isFormData = false): HeadersInit {
   const token = localStorage.getItem('accessToken');
   return {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
@@ -28,8 +28,11 @@ export async function apiClient<T>(
     ? endpoint
     : `${env.VITE_API_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
+  const isFormData =
+    typeof FormData !== 'undefined' && options.body instanceof FormData;
+
   const headers = {
-    ...getAuthHeaders(),
+    ...getAuthHeaders(isFormData),
     ...(options.headers || {}),
   };
 

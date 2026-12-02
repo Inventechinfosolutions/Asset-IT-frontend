@@ -15,6 +15,22 @@ import type { RequestType } from '../types/request';
 const TITLE_MAX = 200;
 const LOCATION_MAX = 500;
 const DESCRIPTION_MAX = 2000;
+const DOCUMENT_MAX_BYTES = 10 * 1024 * 1024;
+const DOCUMENT_ACCEPT =
+  '.pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+
+function isAllowedDocument(file: File) {
+  const name = file.name.toLowerCase();
+  return (
+    name.endsWith('.pdf') ||
+    name.endsWith('.doc') ||
+    name.endsWith('.docx') ||
+    file.type === 'application/pdf' ||
+    file.type === 'application/msword' ||
+    file.type ===
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  );
+}
 
 const emptyForm = {
   requestType: 'DEVICE' as RequestType,
@@ -28,9 +44,11 @@ const emptyForm = {
 export function RaiseRequestPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState(emptyForm);
+  const [documentFile, setDocumentFile] = useState<File | null>(null);
   const [formError, setFormError] = useState('');
   const [zoneOpen, setZoneOpen] = useState(false);
   const zoneRef = useRef<HTMLDivElement>(null);
+  const documentInputRef = useRef<HTMLInputElement>(null);
 
   const createRequestMutation = useCreateRequest();
   const { data: activeAssets = [], isPending: assetsPending } = useActiveAssets(
@@ -104,15 +122,28 @@ export function RaiseRequestPage() {
       setFormError('Select at least one asset');
       return;
     }
+    if (documentFile) {
+      if (!isAllowedDocument(documentFile)) {
+        setFormError('Only PDF or Word files are allowed');
+        return;
+      }
+      if (documentFile.size > DOCUMENT_MAX_BYTES) {
+        setFormError('Document must be at most 10 MB');
+        return;
+      }
+    }
 
     try {
       await createRequestMutation.mutateAsync({
-        requestType: form.requestType,
-        title,
-        zone,
-        location,
-        description,
-        ...(isDevice ? { selectedAssets: form.selectedAssets } : {}),
+        input: {
+          requestType: form.requestType,
+          title,
+          zone,
+          location,
+          description,
+          ...(isDevice ? { selectedAssets: form.selectedAssets } : {}),
+        },
+        document: documentFile,
       });
       navigate('/portal');
     } catch (err) {
@@ -332,6 +363,65 @@ export function RaiseRequestPage() {
                 placeholder="Describe your request or issue"
               />
             </label>
+
+            <div className="raise-field raise-field-document">
+              <span className="raise-field-label">
+                Attachment{' '}
+                <span className="muted">(optional — PDF or Word)</span>
+              </span>
+              <div className="raise-document-row">
+                <input
+                  ref={documentInputRef}
+                  type="file"
+                  accept={DOCUMENT_ACCEPT}
+                  className="raise-document-input"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0] ?? null;
+                    if (!file) {
+                      setDocumentFile(null);
+                      return;
+                    }
+                    if (!isAllowedDocument(file)) {
+                      setFormError('Only PDF or Word files are allowed');
+                      e.target.value = '';
+                      setDocumentFile(null);
+                      return;
+                    }
+                    if (file.size > DOCUMENT_MAX_BYTES) {
+                      setFormError('Document must be at most 10 MB');
+                      e.target.value = '';
+                      setDocumentFile(null);
+                      return;
+                    }
+                    setFormError('');
+                    setDocumentFile(file);
+                  }}
+                />
+                {documentFile ? (
+                  <div className="raise-document-selected">
+                    <span className="raise-document-name" title={documentFile.name}>
+                      {documentFile.name}
+                    </span>
+                    <button
+                      type="button"
+                      className="ghost raise-document-clear"
+                      onClick={() => {
+                        setDocumentFile(null);
+                        if (documentInputRef.current) {
+                          documentInputRef.current.value = '';
+                        }
+                      }}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ) : (
+                  <span className="field-hint-left">
+                    Max 10 MB · .pdf, .doc, .docx
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
 
           {formError ? <p className="error raise-request-error">{formError}</p> : null}

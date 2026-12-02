@@ -4,6 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth, isFullAdmin } from '@/features/auth';
 
 import { AssetLinesTable } from './asset-line-picker';
+import { RequestAttachmentLink } from './request-attachment-link';
 import { useUpdateRequestStatus } from '../hooks/use-request-mutations';
 import { useMyRequestDetail, useRequestDetail } from '../hooks/use-requests';
 import type { UpdateableRequestStatus } from '../types/request';
@@ -229,6 +230,18 @@ export function RequestDetailPage({ isAdmin = false }: RequestDetailPageProps) {
                   {request.description || '—'}
                 </div>
               </div>
+
+              {request.hasAttachment ? (
+                <div className="raise-field raise-field-document">
+                  <span className="raise-field-label">Attachment</span>
+                  <div className="raise-readonly-box">
+                    <RequestAttachmentLink
+                      requestId={request.id}
+                      fileName={request.attachmentName}
+                    />
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             {canUpdateStatus ? (
