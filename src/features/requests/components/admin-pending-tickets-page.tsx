@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { PaginationBar } from '@/components/ui/pagination-bar';
 
+import { RequestAttachmentLink } from './request-attachment-link';
 import { EyeIcon } from './request-action-icons';
 import { useAllRequests } from '../hooks/use-requests';
 import {
@@ -315,10 +316,17 @@ export function AdminPendingTicketsPage() {
                               })
                             }
                             aria-label={`View request ${r.id}`}
-                            title="View"
+                            title="View request"
                           >
                             <EyeIcon />
                           </button>
+                          {r.hasAttachment ? (
+                            <RequestAttachmentLink
+                              requestId={r.id}
+                              fileName={r.attachmentName}
+                              variant="icon"
+                            />
+                          ) : null}
                         </div>
                       </td>
                     </tr>

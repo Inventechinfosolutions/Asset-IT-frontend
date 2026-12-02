@@ -5,6 +5,7 @@ import { PaginationBar } from '@/components/ui/pagination-bar';
 import { useUsers } from '@/features/users';
 
 import { AssignTicketModal } from './assign-ticket-modal';
+import { RequestAttachmentLink } from './request-attachment-link';
 import { EyeIcon } from './request-action-icons';
 import { useAssignRequest } from '../hooks/use-request-mutations';
 import { useAllRequests } from '../hooks/use-requests';
@@ -329,10 +330,17 @@ export function AssignTicketsPage() {
                                 })
                               }
                               aria-label={`View request ${r.id}`}
-                              title="View"
+                              title="View request"
                             >
                               <EyeIcon />
                             </button>
+                            {r.hasAttachment ? (
+                              <RequestAttachmentLink
+                                requestId={r.id}
+                                fileName={r.attachmentName}
+                                variant="icon"
+                              />
+                            ) : null}
                             {canAssign ? (
                               <button
                                 type="button"

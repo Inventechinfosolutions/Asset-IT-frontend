@@ -831,7 +831,8 @@ a {
     "assets title"
     "asset-table asset-table"
     "zone location"
-    "description description";
+    "description description"
+    "document document";
 }
 
 .raise-request-grid.is-it {
@@ -839,7 +840,8 @@ a {
   grid-template-areas:
     "title zone"
     "location location"
-    "description description";
+    "description description"
+    "document document";
 }
 
 .raise-field {
@@ -906,6 +908,69 @@ a {
 
 .raise-field-description {
   grid-area: description;
+}
+
+.raise-field-document {
+  grid-area: document;
+}
+
+.raise-document-row {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.raise-document-input {
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(26, 47, 85, 0.28);
+  border-radius: 12px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.raise-document-selected {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.raise-document-name {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.raise-document-clear {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.request-attachment {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.request-attachment-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.request-attachment-view:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .raise-field input:not([type="checkbox"]),
@@ -4909,7 +4974,8 @@ button.table-filter-option.is-selected:hover:not(:disabled) {
       "asset-table"
       "zone"
       "location"
-      "description";
+      "description"
+      "document";
   }
 
   .raise-request-grid.is-it {
@@ -4917,7 +4983,8 @@ button.table-filter-option.is-selected:hover:not(:disabled) {
       "title"
       "zone"
       "location"
-      "description";
+      "description"
+      "document";
   }
 
   .raise-request-form {

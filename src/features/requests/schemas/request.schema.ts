@@ -54,6 +54,10 @@ export const supportRequestSchema = z.object({
   description: z.string().optional().default(''),
   selectedAssets: selectedAssetsSchema,
   adminComment: z.string().nullable().optional(),
+  hasAttachment: z.boolean().optional().default(false),
+  attachmentName: z.string().nullable().optional(),
+  attachmentMimeType: z.string().nullable().optional(),
+  attachmentSize: z.number().nullable().optional(),
   createdAt: z.string(),
   updatedAt: z.string().optional(),
 });

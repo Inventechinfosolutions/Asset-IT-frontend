@@ -10,6 +10,7 @@ import {
   WORKFLOW_STATUS_OPTIONS,
 } from '../utils/format-status';
 import { AssetLinesTable } from './asset-line-picker';
+import { RequestAttachmentLink } from './request-attachment-link';
 
 interface RequestDetailModalProps {
   isOpen: boolean;
@@ -222,6 +223,18 @@ export function RequestDetailModal({
                     {request.description || '—'}
                   </div>
                 </div>
+
+                {request.hasAttachment ? (
+                  <div className="detail-field-group">
+                    <span className="detail-label">Attachment</span>
+                    <div className="detail-field-value">
+                      <RequestAttachmentLink
+                        requestId={request.id}
+                        fileName={request.attachmentName}
+                      />
+                    </div>
+                  </div>
+                ) : null}
 
                 {request.requestType === 'DEVICE' ? (
                   <div className="detail-field-group">

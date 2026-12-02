@@ -64,12 +64,34 @@ export async function fetchMyRequestByIdApi(
 
 export async function createSupportRequestApi(
   payload: CreateSupportRequestInput,
+  document?: File | null,
 ): Promise<SupportRequest> {
+  const formData = new FormData();
+  formData.append('requestType', payload.requestType);
+  formData.append('title', payload.title);
+  formData.append('zone', payload.zone);
+  formData.append('location', payload.location);
+  formData.append('description', payload.description ?? '');
+  if (payload.selectedAssets?.length) {
+    formData.append('selectedAssets', JSON.stringify(payload.selectedAssets));
+  }
+  if (document) {
+    formData.append('document', document);
+  }
+
   const data = await apiClient<SupportRequest>('/requests', {
     method: 'POST',
-    body: JSON.stringify(payload),
+    body: formData,
   });
   return supportRequestSchema.parse(data);
+}
+
+export async function fetchRequestAttachmentApi(
+  id: number,
+): Promise<{ url: string; fileName: string | null }> {
+  return apiClient<{ url: string; fileName: string | null }>(
+    `/requests/${id}/attachment`,
+  );
 }
 
 export async function updateRequestStatusApi(
